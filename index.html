@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayethi Vasavi | Data Science & Software Engineering Portfolio</title>
+    
+    <!-- Favicon Initials SVG -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%230f172a'/><text x='50%' y='55%' font-size='38' font-weight='bold' font-family='monospace' fill='%236366f1' dominant-baseline='middle' text-anchor='middle'>KV</text></svg>">
+    
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: {
+                            base: '#030712',    /* Gray-950 */
+                            card: '#0b0f19',    /* Slate-900 / dark panel */
+                            border: '#1e293b',  /* Slate-800 */
+                            muted: '#475569',   /* Slate-600 */
+                        },
+                        indigoBrand: {
+                            DEFAULT: '#6366f1',  /* Indigo-500 */
+                            light: '#818cf8',    /* Indigo-400 */
+                            dark: '#4f46e5',     /* Indigo-600 */
+                            soft: 'rgba(99, 102, 241, 0.1)',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Styling -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            color: #f1f5f9;
+        }
+        
+        /* Modern Matrix Dot Pattern Overlay */
+        .matrix-overlay {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+        }
+
+        /* Bento-box glassmorphic gloss */
+        .bento-card {
+            background: linear-gradient(135deg, rgba(11, 15, 25, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .bento-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="matrix-overlay min-h-screen pb-12 selection:bg-indigoBrand selection:text-white">
+
+    <!-- NAVIGATION / STATUS HEADER -->
+    <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <div class="flex items-center justify-between border-b border-obsidian-border pb-4">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-indigoBrand-soft border border-indigoBrand flex items-center justify-center text-indigoBrand font-heading font-bold text-lg">
+                    KV
+                </div>
+                <div>
+                    <h2 class="text-sm font-heading font-semibold text-white leading-tight">Kayethi Vasavi</h2>
+                    <p class="text-xs text-obsidian-muted font-mono tracking-wider uppercase">System Console v1.2.6</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="text-xs font-mono text-emerald-400 font-medium">PIPELINES_OPERATIONAL</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BENTO-BOX DASHBOARD GRID -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 auto-rows-auto">
+            
+            <!-- CARD 1: IDENTITY / HERO PANEL (Large, span 7 col, 2 row) -->
+            <section class="lg:col-span-7 bento-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigoBrand-soft border border-indigoBrand/20 text-xs text-indigoBrand-light font-mono font-medium mb-4">
+                        <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                        ROOT_NODE // BIO
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold tracking-tight text-white mb-3">
+                        Kayethi Vasavi
+                    </h1>
+                    <p class="text-lg font-heading text-indigoBrand-light font-medium tracking-wide mb-4">
+                        Software Engineer & Data Scientist
+                    </p>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        I am a software development enthusiast specializing in Computer Science and Engineering with a dedication to Data Science. 
+                        My technical playground centers on high-integrity implementations of Java, Python, robust data structures, and algorithms.
+                        I apply clean architectures and intelligent computational systems to solve immediate real-world challenges.
+                    </p>
+                </div>
+
+                <div class="pt-4 border-t border-obsidian-border flex flex-wrap gap-4 items-center justify-between">
+                    <!-- Dynamic Contact Metadata -->
+                    <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-gray-400">
+                        <a href="mailto:kayethivasavi@gmail.com" class="flex items-center gap-1.5 hover:text-indigoBrand-light transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4 text-indigoBrand"></i>
+                            kayethivasavi@gmail.com
+                        </a>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-indigoBrand"></i>
+                            +91 8143867009
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-indigoBrand"></i>
+                            Hyderabad, India
+                        </span>
+                    </div>
+
+                    <!-- Direct Connect Channels -->
+                    <div class="flex items-center gap-2">
+                        <a href="https://linkedin.com/in/kayethi-vasavi" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-obsidian-base/60 hover:bg-indigoBrand-soft border border-obsidian-border text-gray-400 hover:text-indigoBrand-light rounded-xl transition-all" aria-label="LinkedIn Profile">
+                            <i data-lucide="linkedin" class="w-4.5 h-4.5"></i>
+                        </a>
+                        <a href="https://github.com/kayethivasavi" target="_blank" rel="noopener noreferrer" class="p-2.5 bg-obsidian-base/60 hover:bg-indigoBrand-soft border border-obsidian-border text-gray-400 hover:text-indigoBrand-light rounded-xl transition-all" aria-label="GitHub Profile">
+                            <i data-lucide="github" class="w-4.5 h-4.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD 2: TECHNICAL CONSOLE / SKILL STACK (Span 5 col) -->
+            <section class="lg:col-span-5 bento-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3 mb-4">
+                        <h3 class="text-sm font-heading font-semibold tracking-wider text-white flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-indigoBrand"></i>
+                            CORE INTELLECTUAL ARSENAL
+                        </h3>
+                        <span class="text-[10px] font-mono text-indigoBrand font-bold uppercase">[SKILL MATRIX]</span>
+                    </div>
+
+                    <!-- Skill Groups -->
+                    <div class="space-y-4">
+                        <!-- Languages -->
+                        <div>
+                            <span class="text-[10px] font-mono text-indigoBrand-light block mb-2 font-bold uppercase tracking-widest">Programming Languages</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Java</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Python</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">C++</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">C</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <!-- Developer Tools -->
+                        <div>
+                            <span class="text-[10px] font-mono text-indigoBrand-light block mb-2 font-bold uppercase tracking-widest">Developer Ecosystem</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Git & GitHub</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">SQLite / MySQL</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Jupyter Notebook</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">VS Code</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Google Colab</span>
+                            </div>
+                        </div>
+
+                        <!-- Professional Focus -->
+                        <div>
+                            <span class="text-[10px] font-mono text-indigoBrand-light block mb-2 font-bold uppercase tracking-widest">Analytical Core</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Data Structures & Algos</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Exploratory Data Analysis</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Predictive Modeling</span>
+                                <span class="px-2.5 py-1 text-xs bg-obsidian-base border border-obsidian-border rounded-lg text-gray-300 hover:border-indigoBrand/40 transition-colors">Computer Vision</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-obsidian-border flex items-center justify-between text-[11px] font-mono text-obsidian-muted">
+                    <span>INDEXED STACKS: OK</span>
+                    <span>v2026.07</span>
+                </div>
+            </section>
+
+            <!-- CARD 3: KEY PROJECT 1 - LIVE CAM CROWD ESTIMATOR (Span 7 col) -->
+            <section class="lg:col-span-7 bento-card rounded-2xl p-6 space-y-4">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-indigoBrand-soft border border-indigoBrand/20 text-indigoBrand-light uppercase tracking-wider mb-2">
+                            Interactive AI Model Simulator
+                        </div>
+                        <h3 class="text-lg font-heading font-bold text-white leading-tight">
+                            Live Cam Crowd Emotion & Violence Estimator
+                        </h3>
+                    </div>
+                    <span class="text-xs font-mono text-indigoBrand-light font-bold">NODE_01</span>
+                </div>
+                
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    AI surveillance pipeline running frame analysis for threat calculation. Extracts dynamic metrics on emotions, crowd clustering densities, and sudden spatial acceleration waves using Flask, OpenCV, and YOLO modules.
+                </p>
+
+                <!-- LIVE HUD SIMULATOR WIDGET -->
+                <div class="bg-obsidian-base/90 border border-obsidian-border rounded-xl p-4 font-mono text-xs space-y-3">
+                    <div class="flex items-center justify-between border-b border-obsidian-border/50 pb-2 text-[10px] text-obsidian-muted">
+                        <span class="flex items-center gap-1.5 text-red-500 font-bold">
+                            <span class="h-2 w-2 rounded-full bg-red-500 animate-pulse"></span>
+                            SIMULATED RAW FEED // HYD_7B
+                        </span>
+                        <span id="p1-fps" class="text-indigoBrand-light">30.0 FPS</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
+                        <div class="bg-obsidian-card p-2 rounded border border-obsidian-border/50">
+                            <span class="text-[9px] text-obsidian-muted block uppercase">Density</span>
+                            <span id="p1-density" class="text-xs font-bold text-white">41 Headcount</span>
+                        </div>
+                        <div class="bg-obsidian-card p-2 rounded border border-obsidian-border/50">
+                            <span class="text-[9px] text-obsidian-muted block uppercase">Expression</span>
+                            <span id="p1-emotion" class="text-xs font-bold text-indigoBrand-light">NEUTRAL</span>
+                        </div>
+                        <div class="bg-obsidian-card p-2 rounded border border-obsidian-border/50 col-span-2">
+                            <span class="text-[9px] text-obsidian-muted block uppercase">Calculated Violence Risk</span>
+                            <span id="p1-risk" class="text-xs font-bold text-emerald-400">LOW (4.2%)</span>
+                        </div>
+                    </div>
+
+                    <div class="h-2 w-full bg-obsidian-card rounded-full overflow-hidden">
+                        <div id="risk-progress" class="bg-indigoBrand h-full w-[4.2%] transition-all duration-700"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">Python</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">TensorFlow</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">OpenCV</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">YOLOv8</span>
+                </div>
+            </section>
+
+            <!-- CARD 4: KEY PROJECT 2 - QR CODE BUILDER STUDIO (Span 5 col) -->
+            <section class="lg:col-span-5 bento-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono bg-indigoBrand-soft border border-indigoBrand/20 text-indigoBrand-light uppercase tracking-wider mb-2">
+                                Client-Side Engine Utility
+                            </div>
+                            <h3 class="text-lg font-heading font-bold text-white leading-tight">
+                                Dynamic QR Customizer Studio
+                            </h3>
+                        </div>
+                        <span class="text-xs font-mono text-indigoBrand-light font-bold">NODE_02</span>
+                    </div>
+
+                    <p class="text-xs text-gray-400 leading-relaxed mt-2">
+                        Production-ready code matrix engine built to custom metadata parameters, live hexadecimal palettes, and on-demand browser scaling downloads.
+                    </p>
+
+                    <!-- LIVE QR ENGINE INTEGRATION -->
+                    <div class="bg-obsidian-base border border-obsidian-border rounded-xl p-3 mt-3 font-mono text-[11px] space-y-2.5">
+                        <div class="space-y-1">
+                            <label class="block text-[9px] text-obsidian-muted uppercase">Payload String</label>
+                            <input id="qr-input" type="text" value="https://github.com/kayethivasavi" class="w-full text-xs px-2 py-1.5 bg-obsidian-card rounded border border-obsidian-border text-white focus:outline-none focus:border-indigoBrand">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[9px] text-obsidian-muted uppercase">Matrix Color</label>
+                                <select id="qr-color-select" class="w-full text-[11px] py-1 bg-obsidian-card rounded border border-obsidian-border text-white focus:outline-none focus:border-indigoBrand">
+                                    <option value="030712">Midnight Black</option>
+                                    <option value="4f46e5">Indigo Brand</option>
+                                    <option value="0284c7">Sky Azure</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[9px] text-obsidian-muted uppercase">Resolution</label>
+                                <select id="qr-size-select" class="w-full text-[11px] py-1 bg-obsidian-card rounded border border-obsidian-border text-white focus:outline-none focus:border-indigoBrand">
+                                    <option value="150x150">Small (150px)</option>
+                                    <option value="250x250">Medium (250px)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-1">
+                            <button id="qr-build-trigger" class="flex-1 py-1.5 bg-indigoBrand hover:bg-indigoBrand-dark text-white font-bold rounded-lg transition-all text-xs">
+                                GENERATE CODE
+                            </button>
+                            <div class="p-1 bg-white rounded border border-obsidian-border flex items-center justify-center">
+                                <img id="qr-display" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://github.com/kayethivasavi" alt="Portfolio Live QR Code" class="w-10 h-10 object-contain">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">JavaScript</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">SQLite Core</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-base text-gray-400 border border-obsidian-border">CSS Bootstrap</span>
+                </div>
+            </section>
+
+            <!-- CARD 5: PROFESSIONAL TIMELINE & PIPELINE CONSOLE (Span 8 col) -->
+            <section class="lg:col-span-8 bento-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3 mb-6">
+                        <h3 class="text-sm font-heading font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-indigoBrand"></i>
+                            PROFESSIONAL PIPELINE & INTERNSHIPS
+                        </h3>
+                        <span class="text-xs font-mono text-indigoBrand hover:underline cursor-pointer select-none" id="simulate-pipeline-tab">[SIMULATE CONSOLE]</span>
+                    </div>
+
+                    <div class="space-y-6 relative border-l border-obsidian-border pl-5">
+                        
+                        <!-- Item 1: Bluestock -->
+                        <div class="relative group">
+                            <div class="absolute -left-[26px] top-1.5 h-2 w-2 rounded-full bg-obsidian-base border-2 border-indigoBrand group-hover:bg-indigoBrand transition-all"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h4 class="text-sm font-heading font-bold text-white group-hover:text-indigoBrand-light transition-colors">
+                                    Data Analytics Intern
+                                </h4>
+                                <span class="text-[10px] font-mono text-indigoBrand bg-indigoBrand-soft border border-indigoBrand/20 px-2 py-0.5 rounded-full w-fit">
+                                    May 2026 – Jul 2026
+                                </span>
+                            </div>
+                            <p class="text-[11px] font-mono text-obsidian-muted mb-2">Bluestock Fintech // Hyderabad, India</p>
+                            <ul class="text-xs text-gray-400 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                <li>Engineered automated ETL pipelines utilizing dynamic Python modules, decreasing standard ingestion latencies and minimizing structure validation errors.</li>
+                                <li>Optimized physical relational queries on local SQLite database index maps, refining transactional data extraction speed.</li>
+                                <li>Transformed processed metrics into highly digestible visualization dash layouts, increasing data comprehension.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Item 2: Slash Mark -->
+                        <div class="relative group">
+                            <div class="absolute -left-[26px] top-1.5 h-2 w-2 rounded-full bg-obsidian-base border-2 border-indigoBrand group-hover:bg-indigoBrand transition-all"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h4 class="text-sm font-heading font-bold text-white group-hover:text-indigoBrand-light transition-colors">
+                                    Data Science Intern
+                                </h4>
+                                <span class="text-[10px] font-mono text-indigoBrand bg-indigoBrand-soft border border-indigoBrand/20 px-2 py-0.5 rounded-full w-fit">
+                                    May 2025 – Jun 2025
+                                </span>
+                            </div>
+                            <p class="text-[11px] font-mono text-obsidian-muted mb-2">Slash Mark IT Solutions (OPC) Pvt Ltd // Remote</p>
+                            <ul class="text-xs text-gray-400 space-y-1.5 list-disc pl-4 leading-relaxed">
+                                <li>Implemented rigorous cleaning algorithms to process dataset outliers and incomplete arrays using custom Pandas methods.</li>
+                                <li>Structured automated statistical EDA flows to discover and extract core trends for machine learning predictive layers.</li>
+                                <li>Maintained granular code documentation and workflows, achieving reproducibility targets across project repositories.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DYNAMIC SIMULATED CONSOLE INSET (Toggled dynamically or default showing) -->
+                <div class="mt-6 p-3 bg-obsidian-base/80 border border-obsidian-border rounded-xl font-mono text-[10px] space-y-1">
+                    <div class="flex items-center justify-between text-obsidian-muted border-b border-obsidian-border pb-1.5 mb-1.5">
+                        <span>DATA ETL CONTROL UNIT</span>
+                        <span id="etl-sim-status" class="text-indigoBrand animate-pulse">STANDBY</span>
+                    </div>
+                    <div id="etl-console-lines" class="h-14 overflow-y-auto text-gray-500 space-y-0.5">
+                        <div>> Initializing database connection... Connection OK.</div>
+                        <div>> Idle. Click '[SIMULATE CONSOLE]' to trigger analytics pipeline.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARD 6: EDUCATION & SCORECARDS (Span 4 col) -->
+            <section class="lg:col-span-4 bento-card rounded-2xl p-6 flex flex-col justify-between">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
+                        <h3 class="text-sm font-heading font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-indigoBrand"></i>
+                            ACADEMICS
+                        </h3>
+                        <span class="text-[10px] font-mono text-indigoBrand font-bold uppercase">[STATS]</span>
+                    </div>
+
+                    <!-- Edu Nodes -->
+                    <div class="space-y-3.5">
+                        <div class="p-3 bg-obsidian-base/60 border border-obsidian-border rounded-xl">
+                            <span class="text-[10px] font-mono text-indigoBrand block">B.Tech // CSE (Data Science)</span>
+                            <h4 class="text-xs font-bold text-white mb-1">Geethanjali College of Eng & Tech</h4>
+                            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                                <span>Timeline: 2023 - 2026</span>
+                                <span class="text-indigoBrand-light font-bold">CGPA: 7.0 / 10</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-obsidian-base/60 border border-obsidian-border rounded-xl">
+                            <span class="text-[10px] font-mono text-indigoBrand block">Intermediate // MPC Electives</span>
+                            <h4 class="text-xs font-bold text-white mb-1">Sri Chaitanya Jr College</h4>
+                            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                                <span>Timeline: 2021 - 2023</span>
+                                <span class="text-indigoBrand-light font-bold">Percentage: 75%</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-obsidian-base/60 border border-obsidian-border rounded-xl">
+                            <span class="text-[10px] font-mono text-indigoBrand block">Secondary Education</span>
+                            <h4 class="text-xs font-bold text-white mb-1">Vignana Bharathi High School</h4>
+                            <div class="flex items-center justify-between text-[11px] text-gray-400">
+                                <span>Timeline: 2020 - 2021</span>
+                                <span class="text-indigoBrand-light font-bold">CGPA: 10 / 10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-obsidian-muted font-mono pt-4 text-center">
+                    COMPLETED CREDENTIALS CERTIFIED // OK
+                </div>
+            </section>
+
+            <!-- CARD 7: CREDENTIALS & LICENSES (Span 8 col) -->
+            <section class="lg:col-span-8 bento-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3 mb-4">
+                        <h3 class="text-sm font-heading font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4 text-indigoBrand"></i>
+                            VERIFIED INDUSTRY ACCREDITATIONS
+                        </h3>
+                        <span class="text-[10px] font-mono text-indigoBrand font-bold uppercase">[COMPLIANCE]</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 bg-obsidian-base/40 border border-obsidian-border rounded-xl flex items-center gap-3 hover:border-indigoBrand/30 transition-all">
+                            <div class="p-2 bg-indigoBrand-soft text-indigoBrand-light rounded-lg">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Oracle Certified Professional</h4>
+                                <p class="text-[10px] text-obsidian-muted">Java SE Programmer Certification</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-obsidian-base/40 border border-obsidian-border rounded-xl flex items-center gap-3 hover:border-indigoBrand/30 transition-all">
+                            <div class="p-2 bg-indigoBrand-soft text-indigoBrand-light rounded-lg">
+                                <i data-lucide="terminal" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Python Essentials 1</h4>
+                                <p class="text-[10px] text-obsidian-muted">Cisco Networking Academy Node</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-obsidian-base/40 border border-obsidian-border rounded-xl flex items-center gap-3 hover:border-indigoBrand/30 transition-all">
+                            <div class="p-2 bg-indigoBrand-soft text-indigoBrand-light rounded-lg">
+                                <i data-lucide="bar-chart" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Data Science & Analytics</h4>
+                                <p class="text-[10px] text-obsidian-muted">HP Life Global Credentials</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-obsidian-base/40 border border-obsidian-border rounded-xl flex items-center gap-3 hover:border-indigoBrand/30 transition-all">
+                            <div class="p-2 bg-indigoBrand-soft text-indigoBrand-light rounded-lg">
+                                <i data-lucide="database" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white">SQL Bootcamp Program</h4>
+                                <p class="text-[10px] text-obsidian-muted">Database Query Optimization</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-[11px] text-obsidian-muted font-mono">
+                    <span>* C++ Programming Bootcamp Credential Active</span>
+                    <span>5 / 5 VERIFIED</span>
+                </div>
+            </section>
+
+            <!-- CARD 8: CODING HUBS & SYSTEMS (Span 4 col) -->
+            <section class="lg:col-span-4 bento-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="flex items-center justify-between border-b border-obsidian-border pb-3">
+                        <h3 class="text-sm font-heading font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="code" class="w-4 h-4 text-indigoBrand"></i>
+                            CODING ENDPOINTS
+                        </h3>
+                    </div>
+
+                    <p class="text-xs text-gray-400">
+                        Check my activity pipelines, data transformations, and operational repositories.
+                    </p>
+
+                    <div class="space-y-2 font-mono text-xs">
+                        <a href="https://github.com/kayethivasavi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 bg-obsidian-base hover:bg-indigoBrand-soft rounded-xl border border-obsidian-border text-gray-300 hover:text-white transition-all group">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="github" class="w-4 h-4 text-indigoBrand"></i>
+                                GitHub Repositories
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-obsidian-muted group-hover:text-indigoBrand transition-colors"></i>
+                        </a>
+
+                        <a href="https://linkedin.com/in/kayethi-vasavi" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 bg-obsidian-base hover:bg-indigoBrand-soft rounded-xl border border-obsidian-border text-gray-300 hover:text-white transition-all group">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-indigoBrand"></i>
+                                LinkedIn Network
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-obsidian-muted group-hover:text-indigoBrand transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-obsidian-muted font-mono text-center pt-2">
+                    REPOS COMPILING SECURELY
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER TERMINAL STATUS -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-obsidian-border flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-obsidian-muted gap-4">
+        <div>&copy; 2026 Kayethi Vasavi. All analytical logs sealed.</div>
+        <div class="flex items-center gap-2">
+            <span class="h-1.5 w-1.5 bg-indigoBrand rounded-full"></span>
+            <span>Local Host: Active node online</span>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        window.onload = function() {
+            // Setup Lucide icons immediately
+            lucide.createIcons();
+
+            // Run interactive components
+            runMockSurveillanceEstimator();
+            setupLiveQRGenerator();
+            setupETLPipelineConsole();
+        };
+
+        // 1. Live Surveillance Simulator Unit (Crowd Emotion & Violence Project)
+        function runMockSurveillanceEstimator() {
+            const p1Fps = document.getElementById('p1-fps');
+            const p1Density = document.getElementById('p1-density');
+            const p1Emotion = document.getElementById('p1-emotion');
+            const p1Risk = document.getElementById('p1-risk');
+            const riskProgress = document.getElementById('risk-progress');
+
+            const expressions = ['NEUTRAL', 'HAPPY', 'HAPPY', 'TENSE', 'TENSE', 'SAD', 'EXCITED'];
+
+            setInterval(() => {
+                // Vary FPS marginally to reflect active real-time computational pipeline
+                const frameRate = (29.1 + Math.random() * 1.8).toFixed(1);
+                p1Fps.textContent = `${frameRate} FPS`;
+
+                if (Math.random() > 0.4) {
+                    // Update population headcount randomly (baseline normal variance)
+                    const population = Math.floor(Math.random() * 12) + 32;
+                    p1Density.textContent = `${population} Headcount`;
+
+                    // Pick random emotional density metric
+                    const currentExpression = expressions[Math.floor(Math.random() * expressions.length)];
+                    p1Emotion.textContent = currentExpression;
+
+                    // Dynamic corresponding risk calculation
+                    let calculatedRiskValue = Math.floor(Math.random() * 6) + 3; // Standard low default baseline
+                    
+                    if (currentExpression === 'TENSE') {
+                        calculatedRiskValue = Math.floor(Math.random() * 21) + 32; // Elevated response trigger
+                    } else if (currentExpression === 'HAPPY') {
+                        calculatedRiskValue = Math.floor(Math.random() * 3) + 1; // Extremely low safe limit
+                    }
+
+                    let scaleClass = 'text-emerald-400';
+                    let alertName = 'LOW';
+                    
+                    if (calculatedRiskValue > 25) {
+                        alertName = 'MEDIUM';
+                        scaleClass = 'text-yellow-400';
+                    }
+
+                    p1Risk.className = `text-xs font-bold ${scaleClass}`;
+                    p1Risk.textContent = `${alertName} (${calculatedRiskValue}%)`;
+                    riskProgress.style.width = `${calculatedRiskValue}%`;
+                }
+            }, 3000);
+        }
+
+        // 2. Client-Side QR Creator Engine (QR Code customizer)
+        function setupLiveQRGenerator() {
+            const qrInput = document.getElementById('qr-input');
+            const qrColorSelect = document.getElementById('qr-color-select');
+            const qrSizeSelect = document.getElementById('qr-size-select');
+            const qrButton = document.getElementById('qr-build-trigger');
+            const qrDisplay = document.getElementById('qr-display');
+
+            qrButton.addEventListener('click', () => {
+                const encodedData = encodeURIComponent(qrInput.value.trim() || 'https://github.com/kayethivasavi');
+                const selectedColor = qrColorSelect.value;
+                const selectedResolution = qrSizeSelect.value;
+
+                qrDisplay.style.opacity = '0.3';
+                
+                // Formulate target endpoint parameters
+                const sourceEndpoint = `https://api.qrserver.com/v1/create-qr-code/?size=${selectedResolution}&color=${selectedColor}&data=${encodedData}`;
+
+                // Smooth load state
+                const virtualPreloader = new Image();
+                virtualPreloader.src = sourceEndpoint;
+                virtualPreloader.onload = () => {
+                    qrDisplay.src = sourceEndpoint;
+                    qrDisplay.style.opacity = '1';
+                };
+            });
+        }
+
+        // 3. Simulated ETL Logging Unit (Bluestock Project Inspiration)
+        function setupETLPipelineConsole() {
+            const trigger = document.getElementById('simulate-pipeline-tab');
+            const statusLabel = document.getElementById('etl-sim-status');
+            const consoleBox = document.getElementById('etl-console-lines');
+
+            const etlSteps = [
+                "[INGEST] Mapping remote Bluestock file system endpoints...",
+                "[INGEST] Ingested 14,281 raw structural CSV lines of mutual funds.",
+                "[TRANSFORM] Stripping dynamic headers & correcting schema compliance types...",
+                "[TRANSFORM] Processing pandas.DataFrame parameters: resolved 14 missing arrays.",
+                "[TRANSFORM] Implemented risk exposure ratio normalization functions.",
+                "[LOAD] Formulating primary transactional structures on local SQLite instance...",
+                "[LOAD] Complete multi-row execution successfully committed (OK).",
+                "[STATUS] Node fully synchronized. SQLite operational indexes updated."
+            ];
+
+            let executing = false;
+
+            trigger.addEventListener('click', () => {
+                if (executing) return;
+                executing = true;
+
+                statusLabel.textContent = "EXECUTING";
+                statusLabel.className = "text-yellow-400 font-bold animate-pulse";
+                consoleBox.innerHTML = "";
+
+                let loopCounter = 0;
+
+                function writeSequentialLog() {
+                    if (loopCounter < etlSteps.length) {
+                        const lineNode = document.createElement('div');
+                        lineNode.textContent = `> ${etlSteps[loopCounter]}`;
+                        lineNode.className = loopCounter === etlSteps.length - 1 ? 'text-indigoBrand-light font-semibold' : 'text-gray-400';
+                        consoleBox.appendChild(lineNode);
+                        consoleBox.scrollTop = consoleBox.scrollHeight;
+
+                        loopCounter++;
+                        setTimeout(writeSequentialLog, 650);
+                    } else {
+                        statusLabel.textContent = "STABLE";
+                        statusLabel.className = "text-emerald-400 font-bold";
+                        executing = false;
+                    }
+                }
+
+                writeSequentialLog();
+            });
+        }
+    </script>
+</body>
+</html>
+```
+eof
+
+### Setup Notes
+1. **Local Preview**: Simply open the generated `index.html` file in any modern web browser to view, navigate, and test the integrated bento widgets instantly.
+2. **Deploy via GitHub Pages**: Create a new GitHub repository, upload the `index.html` file to its root directory, navigate to **Settings > Pages**, and select the branch you uploaded it to (usually `main` or `master`) as your source. Your high-performance portfolio will immediately be live to share.
